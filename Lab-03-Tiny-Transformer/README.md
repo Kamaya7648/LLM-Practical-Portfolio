@@ -90,7 +90,7 @@ Lab-03-Tiny-Transformer/
 ## Results
 
 ### Training and validation loss
-![Loss curves](results/loss_curves.png)
+![Loss curves](<results/Figure 07[Task 07 - loss_curves].png>)
 
 | Metric | Value |
 |---|---|
@@ -140,7 +140,7 @@ Same data, seed (42) and learning rate for every run, changing one setting at a 
 | 2 layers, 4 heads, 15 epochs | 83,940 | 1.5824 | 4.87 |
 | 2 layers, 2 heads, 5 epochs | 83,940 | 2.0448 | 7.73 |
 
-![Experiment comparison](results/experiment_comparison.png)
+![Experiment comparison](<results/Figure 10[Task 10 - experiment_comparison].png>)
 
 **Observations**
 - **Layers:** more layers gave a lower loss each time. Going from 1 to 2 layers reduced validation loss by about 0.09 (perplexity 5.31 to 4.84), and going from 2 to 4 layers reduced it by about 0.08 (4.84 to 4.47). The 4-layer model was the best, but it has about 80% more parameters than the baseline and needs more computation per step.
@@ -165,7 +165,7 @@ model.eval()
 ## Optional: Gradio Chat Window
 A chat interface built with `gr.ChatInterface` lets a user type a story opening and receive the model's continuation. It capitalises the first letter of the prompt, to match how the stories start, and samples with temperature 0.5 and top-k 20. Launch it from the last cells of the notebook; it opens at a local link such as `http://127.0.0.1:7860`.
 
-![Gradio chat](results/gradio_chat.png)
+![Gradio chat](<results/Figure 11[Chat Window].png>)
 
 ## Discussion: Mechanisms That Improve Performance
 - **Causal (masked) self-attention:** the mask stops the model looking at future characters, so training matches generation, and attention lets each character use relevant earlier context.
