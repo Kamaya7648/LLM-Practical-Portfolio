@@ -85,7 +85,7 @@ Lab-03-Tiny-Transformer/
 | Dropout | 0.0 |
 | Parameters | 83,940 |
 
-![Model summary](results/model_summary.png)
+![Model summary](<results/Figure 05[Task 05].png>)
 
 ## Results
 
@@ -121,7 +121,7 @@ Prompt: `Once upon a time` (first ~200 characters of each output)
 Using temperature 0.5 with top-k sampling (k = 20) gave a more readable result:
 `Once upon a time find with friend the startice. She can to on her friends. The but it ask in the fill the was and says and Ben`
 
-![Generated story](results/generated_story.png)
+![Generated story](<results/Figure 09[Task 09].png>)
 
 **Observations**
 - The model learned the surface style of the stories: sentence-like rhythm, capital letters after full stops, quotation marks, character names such as "Ben", and common words such as "said", "she", "the" and "friends".
