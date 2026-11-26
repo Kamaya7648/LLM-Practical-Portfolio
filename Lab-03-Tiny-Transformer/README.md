@@ -14,7 +14,8 @@ Build, train, evaluate and save a small decoder-style Transformer language model
 - Tokenization is **character level**: every unique character gets an integer ID, giving a vocabulary of **100** characters.
 - After encoding, the training text has **24,018,869** tokens and the validation text has **2,664,692** tokens.
 
-![Dataset exploration](results/dataset_exploration.png)
+![Dataset exploration](Figure 01[Task 01 - Exploring the dataset].png)
+![Dataset visualization](Figure 02[Task 01- graph].png)
 
 ## Tools and Libraries
 Python, PyTorch, Hugging Face `datasets`, NumPy, Pandas, Matplotlib, Gradio. Run in Jupyter Notebook inside VS Code.
