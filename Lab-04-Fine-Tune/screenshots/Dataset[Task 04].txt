@@ -1,0 +1,9 @@
+Rows in chosen domain: 6258
+Dataset({
+    features: ['prompt', 'completion'],
+    num_rows: 300
+})
+
+Example training pair:
+USER:      show me how long it takes for my order to arrive
+ASSISTANT: We understand your anticipation to determine the estimated delivery time for your order. To provide you with accurate information, we kindly request your {{Tracking Number}} or {{Order Number}}. With these details, we can promptly assess the current status and estimated arrival date of your order. R
