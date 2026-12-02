@@ -22,7 +22,7 @@ The lab sheet requires a **product concept, name, key features, target user and 
 | Target user | [activity-outcomes.md](group-activity/activity-outcomes.md#target-user) |
 | Visual prototype | [prototype-mockup.html](group-activity/prototype-mockup.html) and the `Prototype/` screenshots |
 | How the LLM was used | [discussion-summary.md](group-activity/discussion-summary.md) and the `screenshots/` folder |
-| Presentation | `presentation/ReLoop-presentation.pdf` (8 slides with speaker notes) |
+| Presentation | [ReLoop Lab 02 Presentation.pdf](Presentation/ReLoop%20Lab%2002%20Presentation.pdf) (8 slides with speaker notes) |
 
 ## My Product: ReLoop
 ReLoop is a campus app built around a shared pool of reusable cups and food boxes, with an **Eco Points** reward system.
@@ -148,10 +148,10 @@ Lab-02-LLM-Everyday-Life/
 │   ├── activity-outcomes.md
 │   ├── discussion-summary.md
 │   └── prototype-mockup.html
-├── presentation/
-│   └── ReLoop-presentation.pdf
+├── Presentation/
+│   └── ReLoop Lab 02 Presentation.pdf
 ├── Prototype/
-│   ├── All screens.png
+│   ├── all screens.png
 │   ├── Homepage.png
 │   ├── Challengespage.png
 │   ├── Snap and Earn page.png
