@@ -151,7 +151,7 @@ Lab-02-LLM-Everyday-Life/
 ├── Presentation/
 │   └── ReLoop Lab 02 Presentation.pdf
 ├── Prototype/
-│   ├── all screens.png
+│   ├── All screens.png
 │   ├── Homepage.png
 │   ├── Challengespage.png
 │   ├── Snap and Earn page.png
