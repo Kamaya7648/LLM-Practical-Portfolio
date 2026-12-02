@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReLoop Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pu:#b79cf6;--or:#fbb24d;--bl:#8e9bf5;--pk:#f56fb6}
+*{box-sizing:border-box;margin:0}
+body{background:#d8cbfa;font-family:Poppins,system-ui,sans-serif;min-height:100vh;padding:56px 16px 40px;position:relative;overflow-x:hidden}
+.bg{position:absolute;font-size:150px;font-weight:600;color:#c4b2f4;z-index:0;line-height:1;pointer-events:none}
+.row{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:40px;justify-content:center}
+
+/* phone frame */
+.ph{width:300px;height:620px;border-radius:44px;border:7px solid #3a3a40;padding:14px 16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;background:var(--sc);color:var(--tx)}
+.ph:nth-child(even){margin-top:70px}
+.light{--sc:#fff;--tx:#111;--ln:#111;--nb:#111;--nf:#fff;--mut:#555}
+.dark{--sc:#000;--tx:#fff;--ln:#fff;--nb:#fff;--nf:#000;--mut:#bbb}
+.isl{width:96px;height:24px;background:#000;border-radius:20px;margin:0 auto -2px;border:1px solid #333;flex:none}
+.hd{display:flex;align-items:center;gap:10px;flex:none}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--or),var(--pk));flex:none}
+.hd b{font-size:14px;flex:1;text-align:center;line-height:1.2}
+.hd small{font-weight:400;font-size:11px;display:block;color:var(--mut)}
+.sr{width:20px;height:20px;border:2px solid var(--tx);border-radius:50%;flex:none}
+h3{font-size:16px;font-weight:700;flex:none}
+
+/* cards: decoration always sits BEHIND the text */
+.c{border-radius:16px;padding:12px;color:#111;font-size:10px;position:relative;overflow:hidden}
+.c .art{position:absolute;z-index:0;pointer-events:none}
+.c .txt{position:relative;z-index:2}
+.pu{background:var(--pu)}.or{background:var(--or)}.bl{background:var(--bl)}.pk{background:var(--pk)}
+.big{font-size:26px;line-height:1;font-weight:800;margin:4px 0}
+.big span{font-size:13px;font-weight:600}
+.c h4{font-size:16px;font-weight:700;margin:5px 0 3px;line-height:1.15}
+.pill{display:inline-block;background:#111;color:#fff;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:600;white-space:nowrap}
+.bar{height:8px;background:rgba(17,17,17,.18);border-radius:8px;overflow:hidden;margin:8px 0 5px}
+.bar i{display:block;height:100%;background:#111;border-radius:8px}
+.goal{display:flex;justify-content:space-between;font-size:9px;font-weight:600}
+
+/* home */
+.days{display:flex;gap:5px;flex:none}
+.d{flex:1;border:1.5px solid var(--ln);border-radius:20px;padding:6px 0;text-align:center;font-size:9px;line-height:1.4}
+.d b{display:block;font-size:12px;font-weight:600}
+.d.on{background:var(--nb);color:var(--nf)}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;flex:1;min-height:0}
+.span2{grid-row:span 2}
+.quick{display:flex;gap:6px;align-items:center;justify-content:center}
+.quick span{background:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:9px;font-weight:600}
+.cup{right:8px;bottom:8px;width:58px;height:68px}
+.badge{position:absolute;right:8px;bottom:66px;z-index:3;background:#7c5cd6;color:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;font-size:10px}
+
+/* challenges */
+.flower{right:-26px;bottom:-30px;width:112px;height:112px}
+.txt.narrow{max-width:66%}
+.acts{display:flex;flex-direction:column;gap:8px;flex:none}
+.act,.offer{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ico{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;font-weight:800;font-size:15px}
+.mid{flex:1;line-height:1.3}
+.mid b{font-size:12px;display:block}
+
+/* snap */
+.vf{height:178px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.corner{position:absolute;width:22px;height:22px;border:3px solid #111;z-index:1}
+.tl{left:12px;top:12px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+.tr{right:12px;top:12px;border-left:none;border-bottom:none;border-radius:0 6px 0 0}
+.bl2{left:12px;bottom:12px;border-right:none;border-top:none;border-radius:0 0 0 6px}
+.br{right:12px;bottom:12px;border-left:none;border-top:none;border-radius:0 0 6px 0}
+.rowline{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rules .rowline{padding:6px 0}
+.rules .rowline+.rowline{border-top:1.5px solid rgba(17,17,17,.2)}
+.plus{font-weight:800;font-size:13px;white-space:nowrap}
+.minus{font-weight:800;font-size:13px;color:#7a0b2e;white-space:nowrap}
+.btn{background:var(--nb);color:var(--nf);border-radius:30px;padding:11px;text-align:center;font-weight:600;font-size:13px;flex:none}
+
+/* rewards */
+.logo{width:36px;height:36px;border-radius:12px;background:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.note{font-size:9px;color:var(--mut);text-align:center;flex:none}
+
+/* nav */
+.nav{background:var(--nb);color:var(--nf);border-radius:30px;display:flex;justify-content:space-around;align-items:center;padding:7px;font-size:9.5px;margin-top:auto;flex:none}
+.nav b{background:var(--nf);color:var(--nb);border-radius:22px;padding:8px 10px;font-weight:600}
+
+.caption{position:relative;z-index:1;text-align:center;margin-top:36px;font-size:12px;color:#5b4a99}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd36b"/><stop offset="1" stop-color="#f59a2f"/></linearGradient>
+<symbol id="fl" viewBox="-50 -50 100 100"><g fill="url(#g)"><rect x="-11" y="-46" width="22" height="46" rx="11"/><rect x="-11" y="-46" width="22" height="46" rx="11" transform="rotate(60)"/><rect x="-11" y="-46" width="22" height="46" rx="11" transform="rotate(120)"/><rect x="-11" y="-46" width="22" height="46" rx="11" transform="rotate(180)"/><rect x="-11" y="-46" width="22" height="46" rx="11" transform="rotate(240)"/><rect x="-11" y="-46" width="22" height="46" rx="11" transform="rotate(300)"/></g></symbol>
+<symbol id="cup" viewBox="0 0 60 70"><path d="M8 12h44l-6 54H14z" fill="#fff" opacity=".75"/><rect x="5" y="5" width="50" height="9" rx="4.5" fill="#7c5cd6"/></symbol>
+<symbol id="bin" viewBox="0 0 120 120"><rect x="28" y="52" width="64" height="62" rx="8" fill="#111"/><rect x="22" y="42" width="76" height="12" rx="6" fill="#111"/><rect x="50" y="34" width="20" height="10" rx="4" fill="#111"/><path d="M44 66v36M60 66v36M76 66v36" stroke="#b79cf6" stroke-width="5" stroke-linecap="round"/><g transform="rotate(-25 82 18)"><rect x="74" y="0" width="18" height="34" rx="7" fill="#e9f3ff" stroke="#111" stroke-width="3"/><rect x="78" y="-7" width="10" height="9" rx="2" fill="#111"/></g></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M20 4C10 4 4 9 4 16c0 1.5.4 2.8 1 4 1-5 5-9 11-11-5 3-8 7-9 12 1 .5 2.2.8 3.5.8C17 21.8 20 14 20 4z" fill="#2f8f5b"/></symbol>
+</defs></svg>
+
+<div class="bg" style="top:20px;right:5%">Reuse</div>
+<div class="bg" style="bottom:20px;left:3%">Loop</div>
+
+<div class="row">
+
+<!-- 1. HOME (light) -->
+<div class="ph light">
+  <div class="isl"></div>
+  <div class="hd"><div class="av"></div><b>Hello, Kamaya<small class="today">Today</small></b><div class="sr"></div></div>
+  <div class="c pu" style="flex:none">
+    <svg class="art flower"><use href="#fl"/></svg>
+    <div class="txt narrow">
+      Eco Points
+      <div class="big">620 <span>pts</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <div class="goal"><span>500 goal reached ✓</span></div>
+      <div style="margin-top:6px"><span class="pill">120 spendable</span></div>
+    </div>
+  </div>
+  <div class="days"></div>
+  <h3>Your Loop</h3>
+  <div class="grid">
+    <div class="c or span2">
+      <svg class="art cup"><use href="#cup"/></svg><div class="badge">1</div>
+      <div class="txt">Borrowed<h4>Reusable<br>Cup</h4>Return by 14:00<br>Canteen drop point</div>
+    </div>
+    <div class="c bl"><div class="txt">This week<h4>12 items</h4>plastic avoided</div></div>
+    <div class="c pk quick"><span>+15</span><span>Snap</span><span>Map</span></div>
+  </div>
+  <div class="nav" data-on="0"></div>
+</div>
+
+<!-- 2. CHALLENGES (dark) -->
+<div class="ph dark">
+  <div class="isl"></div>
+  <div class="hd"><div class="av"></div><b>Challenges<small>Learn, play, earn points</small></b><div class="sr"></div></div>
+  <div class="c pu" style="flex:none;padding:14px">
+    <svg class="art flower"><use href="#fl"/></svg>
+    <div class="txt narrow">
+      <div class="big" style="font-size:24px">Daily<br>Challenge</div>
+      <p style="margin:6px 0 8px">Skip single-use plastic before 12:00 today</p>
+      <span class="pill">+30 pts</span>
+    </div>
+  </div>
+  <h3>Games &amp; activities</h3>
+  <div class="acts">
+    <div class="c or act"><div class="ico"><svg width="24" height="24"><use href="#bin"/></svg></div><div class="mid"><b>Sort it! (game)</b>Drag each item into the right bin</div><span class="pill">+20</span></div>
+    <div class="c bl act"><div class="ico">?</div><div class="mid"><b>Plastic quiz</b>5 quick questions on ocean pollution</div><span class="pill">+15</span></div>
+    <div class="c pk act"><div class="ico"><svg width="22" height="22"><use href="#leaf"/></svg></div><div class="mid"><b>Clean-up hero</b>Join Saturday’s campus clean-up</div><span class="pill">+50</span></div>
+  </div>
+  <div class="nav" data-on="1"></div>
+</div>
+
+<!-- 3. SNAP & EARN (light) -->
+<div class="ph light">
+  <div class="isl"></div>
+  <div class="hd"><div class="av"></div><b>Snap &amp; Earn<small>Reuse earns the most</small></b><div class="sr"></div></div>
+  <div class="c pu vf">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl2"></div><div class="corner br"></div>
+    <svg width="96" height="96" style="position:relative;z-index:2"><use href="#bin"/></svg>
+    <div class="txt" style="font-weight:600">Snap your reusable in use</div>
+  </div>
+  <div class="c or" style="flex:none">
+    <div class="txt rowline"><div>AI check · 2 of 3 today<h4 style="font-size:14px">Own cup in use ✓</h4></div><span class="pill">+15 pts</span></div>
+  </div>
+  <div class="c bl rules" style="flex:none">
+    <div class="txt">
+      <div class="rowline"><span>Your own cup, bottle or box in use</span><span class="plus">+15 pts</span></div>
+      <div class="rowline"><span>Plastic sorted into a recycling bin</span><span class="plus">+5 pts</span></div>
+      <div class="rowline"><span>Daily limit</span><span class="plus">3 snaps</span></div>
+    </div>
+  </div>
+  <div class="btn">Post photo</div>
+  <div class="nav" data-on="2"></div>
+</div>
+
+<!-- 4. REWARDS (dark) -->
+<div class="ph dark" style="gap:10px">
+  <div class="isl"></div>
+  <div class="hd"><div class="av"></div><b>Rewards<small>Spend your Eco Points</small></b><div class="sr"></div></div>
+  <div class="c pu" style="flex:none">
+    <svg class="art flower" style="width:90px;height:90px;right:-22px;bottom:-26px"><use href="#fl"/></svg>
+    <div class="txt narrow">
+      Rewards unlocked
+      <div class="big">120 <span>to spend</span></div>
+      <div class="bar"><i style="width:100%"></i></div>
+      <div class="goal"><span>620 earned</span><span>500 goal ✓</span></div>
+      <p style="margin-top:6px">Every point after 500 becomes a spendable point.</p>
+    </div>
+  </div>
+  <div class="c or offer" style="flex:none;padding:8px 12px"><div class="logo" style="width:30px;height:30px;font-size:12px">✓</div><div class="mid"><b>Early reward unlocked</b>Free canteen tea at 100 pts</div></div>
+  <h3>Partner offers (500+)</h3>
+  <div class="acts">
+    <div class="c or offer"><div class="logo">B</div><div class="mid"><b>Barista</b>Coffee · free upgrade</div><span class="pill">50 pts</span></div>
+    <div class="c pk offer"><div class="logo">M</div><div class="mid"><b>Mimosa</b>Clothing · 15% off</div><span class="pill">80 pts</span></div>
+    <div class="c bl offer"><div class="logo">G</div><div class="mid"><b>Green Bowl</b>Food · free dessert</div><span class="pill">40 pts</span></div>
+  </div>
+  <p class="note">Partner brands are target partners, not confirmed.</p>
+  <div class="nav" data-on="3"></div>
+</div>
+
+</div>
+<p class="caption">ReLoop mock-up. Points, items and partner offers are illustrative; partner brands are targets, not confirmed.</p>
+
+<script>
+// Today's date, filled in automatically
+const now = new Date();
+const short = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+document.querySelectorAll('.today').forEach(e => e.textContent = 'Today ' + short(now));
+
+// Week strip: 3 days before today (streak stars), today, then 2 days ahead
+document.querySelectorAll('.days').forEach(strip => {
+  let html = '';
+  for (let i = -3; i <= 2; i++) {
+    const d = new Date(now); d.setDate(now.getDate() + i);
+    const name = d.toLocaleDateString('en-GB', { weekday: 'short' });
+    html += `<div class="${i === 0 ? 'd on' : 'd'}">${name}<b>${i < 0 ? '★' : d.getDate()}</b></div>`;
+  }
+  strip.innerHTML = html;
+});
+
+// Bottom navigation with the current page highlighted
+const pages = ['Home', 'Challenges', 'Snap', 'Rewards'];
+document.querySelectorAll('.nav').forEach(n => {
+  n.innerHTML = pages.map((t, i) => i == n.dataset.on ? `<b>${t}</b>` : `<span>${t}</span>`).join('');
+});
+</script>
+</body>
+</html>
