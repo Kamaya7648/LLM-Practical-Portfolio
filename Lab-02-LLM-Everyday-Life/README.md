@@ -38,7 +38,7 @@ ReLoop is a campus app built around a shared pool of reusable cups and food boxe
 ## Visual Prototype
 Four screens. The date is filled in automatically with today's date when the page opens.
 
-![All four screens](Prototype/all%20screens.png)
+![All four screens](Prototype/All%20screens.png)
 
 | Screen | What it shows |
 |---|---|
