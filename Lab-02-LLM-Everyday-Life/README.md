@@ -158,3 +158,4 @@ Lab-02-LLM-Everyday-Life/
 │   └── Rewardspage.png
 └── screenshots/
     └── Figure 01 to Figure 09 (LLM conversation)
+```
